@@ -2,6 +2,8 @@
 
 Handcrafted, physically realistic **2–4 Player + CPU Ludo** browser game built for **MastiKhor** (`https://www.mastikhor.cv/`).
 
+**Live Demo:** https://mastikhor-ludo.vercel.app/
+
 ## Highlights
 - **High-DPI Canvas 2D Tabletop:** Procedural walnut wood-grain mitered frame with brass inlays & rivets, linen-lacquer ivory enamel board, inlaid gold 5-point stars, recessed circular token wells, and marquetry center finish triangle with brass rosette medallion.
 - **Lathe-Turned 3D-Shaded Pawns & Tumbling Die:** Glossy specular highlights, brass collars, dynamic grounded lift shadows, clean token fanning, and a 3D-projected tumbling ivory die sitting in a velvet felt tray with velocity-scaled bounce clacks.

@@ -42,6 +42,7 @@ import {
 } from './hostBridge.ts';
 import { ICONS } from './icons.ts';
 import { renderOnlineFooterMarkup, renderOnlineTabMarkup } from './onlineUi.ts';
+import { mountSplashScreen, type SplashHandle } from './splash.ts';
 import {
   clearSavedMatchSnapshot,
   loadFastMode,
@@ -1647,10 +1648,24 @@ export function mountLudoGame(root: HTMLElement, options: MountLudoOptions = {})
   const initialState = transport.getState();
   scene.syncState(initialState, [], true);
   renderSetupForm();
+
+  let splashHandle: SplashHandle | null = null;
   if (options.skipSetup) {
     dom.setupOverlay.hidden = true;
     scheduleNextTurnDriver();
+  } else if (!inviteCode) {
+    dom.setupOverlay.hidden = true;
+    splashHandle = mountSplashScreen(root, {
+      reducedMotion: prefersReduced,
+      onDismiss: () => {
+        splashHandle = null;
+        if (!matchActive && !inOnlineMatch) {
+          dom.setupOverlay.hidden = false;
+        }
+      },
+    });
   }
+
   syncHud(initialState);
   emitHostEvent({ type: 'mastikhor:ludo:ready', version: '1.0.0' });
 
@@ -1661,6 +1676,8 @@ export function mountLudoGame(root: HTMLElement, options: MountLudoOptions = {})
       matchEpoch += 1;
       clearScheduledCpu();
       stopTurnTimer();
+      splashHandle?.dispose();
+      splashHandle = null;
       if (timerIntervalId !== null) window.clearInterval(timerIntervalId);
       if (toastTimeoutId !== null) window.clearTimeout(toastTimeoutId);
       window.removeEventListener('keydown', handleKeydown);
