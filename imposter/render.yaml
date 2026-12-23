@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: mastikhor-imposter-ws
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOWED_ORIGINS
+        value: https://www.mastikhor.cv,https://mastikhor.cv

@@ -1,0 +1,25 @@
+{
+  "name": "mastikhor-imposter",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Online 5-character room Imposter word deduction party game built for MastiKhor.",
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "node --experimental-strip-types server/index.ts",
+    "build": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit && vite build",
+    "build:server": "npx esbuild server/index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-server/index.js",
+    "start:server": "node dist-server/index.js",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.server.json --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.14",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  }
+}
