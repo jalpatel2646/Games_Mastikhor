@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: mastikhor-ludo-ws
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build:server
+    startCommand: npm run start:server
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ALLOWED_ORIGINS
+        value: https://www.mastikhor.cv,https://mastikhor.cv
